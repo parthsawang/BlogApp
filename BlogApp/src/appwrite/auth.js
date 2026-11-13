@@ -7,8 +7,10 @@ export class AuthService {
     account;
 
     constructor() {
+        
         this.client
             .setEndpoint(conf.appwriteUrl)
+
             .setProject(conf.appwriteProjectId);
 
         this.account = new Account(this.client);
@@ -52,7 +54,7 @@ export class AuthService {
             throw error;
         }
 
-    return null;
+        return null;
     }
 
     //Logout Out session 
