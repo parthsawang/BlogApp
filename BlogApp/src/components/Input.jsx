@@ -1,7 +1,8 @@
 
 import React, { useId, forwardRef } from 'react';
+/* ForwardRef := Parent se child component tak ref forward karta hai*/
 
-const Input = forwardRef(function Input({
+const Input = forwardRef(function Input({ // ForwardRef recieves two thing Ref and Props
     label,
     type = 'text',
     className = "",
@@ -12,6 +13,7 @@ const Input = forwardRef(function Input({
 
     return (
         <div className="w-full">
+            // Conditional rendering
             {label && (
                 <label
                     htmlFor={id}
@@ -24,7 +26,7 @@ const Input = forwardRef(function Input({
             <input
                 id={id}
                 type={type}
-                ref={ref}
+                ref={ref} // Parent can now access the input DOM element
                 {...props}
                 className={`
                     px-3 py-2 rounded-lg bg-white text-black
@@ -33,7 +35,7 @@ const Input = forwardRef(function Input({
                 `}
             />
         </div>
-    );
+    ); 
 });
 
 export default Input;
