@@ -39,8 +39,8 @@ export class AuthService {
     }
 
     //Login In 
-    async loginIn(email, password) {
-        const result = await account.createEmailPasswordSession({
+async loginIn({email, password}) {
+        const result = await this.account.createEmailPasswordSession({
             email: 'email@example.com',
             password: 'password'
         })
