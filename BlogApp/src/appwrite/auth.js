@@ -28,7 +28,7 @@ export class AuthService {
 
             if (user) {
                 //call another method 
-                return this.Login({ email, password })
+                return this.loginIn({ email, password })
             } else {
                 return user
             }
